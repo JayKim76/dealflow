@@ -1,8 +1,11 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import type { Deal, QuoteOption } from "@/types/deal";
 
-const DATA_FILE = path.join(process.cwd(), ".dealflow-data.json");
+const DATA_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), ".dealflow-data.json")
+  : path.join(process.cwd(), ".dealflow-data.json");
 
 const SEED_DEALS: Deal[] = [
   {
